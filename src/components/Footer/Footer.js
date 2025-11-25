@@ -79,13 +79,20 @@ const Copyright = styled.div`
 
 const Newsletter = styled.div`
   margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 
   input {
     padding: 0.8rem;
     border: none;
     border-radius: 4px;
-    margin-right: 0.5rem;
-    width: 200px;
+    flex: 1;
+    min-width: 200px;
+
+    @media (max-width: 480px) {
+      min-width: 100%;
+    }
   }
 
   button {
@@ -96,10 +103,15 @@ const Newsletter = styled.div`
     color: white;
     cursor: pointer;
     transition: all 0.3s ease;
+    white-space: nowrap;
 
     &:hover {
       background: #45a049;
       transform: translateY(-2px);
+    }
+
+    @media (max-width: 480px) {
+      width: 100%;
     }
   }
 `;

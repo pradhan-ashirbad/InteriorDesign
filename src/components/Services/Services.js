@@ -49,9 +49,17 @@ const SectionTitle = styled.h2`
   font-size: 2.5rem;
   color: #333;
   opacity: 0;
-  
+
   &.visible {
-    animation: ${fadeIn} var(--animation-slow) var(--ease-out-soft) forwards;
+    animation: ${fadeIn} 0.5s ease-out forwards;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.75rem;
   }
 `;
 
@@ -61,8 +69,13 @@ const ServicesGrid = styled.div`
   gap: 2rem;
   padding: 1rem;
 
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
   &.visible > * {
-    animation: ${fadeIn} var(--animation-slow) var(--ease-out-soft) forwards;
+    animation: ${fadeIn} 0.5s ease-out forwards;
   }
 
   & > *:nth-child(1) { animation-delay: 0.2s; }
@@ -76,7 +89,7 @@ const ServiceCard = styled.div`
   padding: 2rem;
   border-radius: 15px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: all var(--animation-base) var(--ease-out-soft);
+  transition: all 0.3s ease-out;
   opacity: 0;
   cursor: pointer;
   position: relative;
@@ -93,7 +106,7 @@ const ServiceCard = styled.div`
 
   &.active {
     border: 2px solid #4CAF50;
-    animation: ${pulse} 0.3s var(--ease-out-soft);
+    animation: ${pulse} 0.3s ease-out;
   }
 
   &::before {
@@ -106,7 +119,7 @@ const ServiceCard = styled.div`
     background: linear-gradient(90deg, #4CAF50, #2196F3);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.3s var(--ease-out-soft);
+    transition: transform 0.3s ease-out;
   }
 
   &:hover::before {
@@ -118,7 +131,7 @@ const ServiceIcon = styled.div`
   font-size: 3rem;
   margin-bottom: 1.5rem;
   color: #333;
-  transition: all var(--animation-base) var(--ease-out-soft);
+  transition: all 0.3s ease-out;
   position: relative;
 
   ${ServiceCard}:hover & {
@@ -135,7 +148,7 @@ const ServiceIcon = styled.div`
     height: 2px;
     background: #4CAF50;
     opacity: 0;
-    transition: all 0.3s var(--ease-out-soft);
+    transition: all 0.3s ease-out;
   }
 
   ${ServiceCard}:hover &::after {
@@ -181,7 +194,7 @@ const FeatureTag = styled.span`
   border-radius: 15px;
   font-size: 0.9rem;
   margin: 0.25rem;
-  transition: all 0.3s var(--ease-out-soft);
+  transition: all 0.3s ease-out;
 
   &:hover {
     background: #4CAF50;
@@ -203,8 +216,14 @@ const ProgressBar = styled.div`
     height: 100%;
     width: ${props => props.progress}%;
     background: linear-gradient(90deg, #4CAF50, #2196F3);
-    transition: width 0.5s var(--ease-out-soft);
+    transition: width 0.5s ease-out;
   }
+`;
+
+const ButtonContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
 `;
 
 const ViewAllButton = styled(Link)`
@@ -214,12 +233,13 @@ const ViewAllButton = styled(Link)`
   color: white;
   text-decoration: none;
   border-radius: 30px;
-  margin-top: 2rem;
   transition: all 0.3s ease;
+  font-weight: 500;
 
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    background: #45a049;
   }
 `;
 
@@ -323,9 +343,11 @@ function Services() {
             </ServiceCard>
           ))}
         </ServicesGrid>
-        <ViewAllButton to="/services">
-          View All Services
-        </ViewAllButton>
+        <ButtonContainer>
+          <ViewAllButton to="/services">
+            View All Services
+          </ViewAllButton>
+        </ButtonContainer>
       </Container>
 
       {selectedService && (

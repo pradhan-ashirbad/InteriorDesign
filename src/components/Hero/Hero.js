@@ -22,12 +22,28 @@ const HeroContent = styled.div`
     font-size: 3.5rem;
     margin-bottom: 1.5rem;
     font-weight: 700;
+
+    @media (max-width: 768px) {
+      font-size: 2.5rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 2rem;
+    }
   }
 
   p {
     font-size: 1.2rem;
     margin-bottom: 2rem;
     line-height: 1.8;
+
+    @media (max-width: 768px) {
+      font-size: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 0.9rem;
+    }
   }
 
   button {
@@ -44,6 +60,11 @@ const HeroContent = styled.div`
 
     &:hover {
       background-color: #444;
+    }
+
+    @media (max-width: 480px) {
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
     }
   }
 `;

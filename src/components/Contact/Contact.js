@@ -19,8 +19,12 @@ const Container = styled.div`
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
 
-  @media (max-width: 768px) {
+  @media (max-width: 968px) {
     grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  @media (max-width: 768px) {
     gap: 2rem;
   }
 `;
@@ -28,14 +32,14 @@ const Container = styled.div`
 const ContactInfo = styled.div`
   opacity: 0;
   &.visible {
-    animation: ${fadeIn} 0.6s var(--ease-out-soft) forwards;
+    animation: ${fadeIn} 0.6s ease-out forwards;
   }
 `;
 
 const ContactForm = styled.form`
   opacity: 0;
   &.visible {
-    animation: ${fadeIn} 0.6s var(--ease-out-soft) forwards;
+    animation: ${fadeIn} 0.6s ease-out forwards;
     animation-delay: 0.2s;
   }
 `;
@@ -44,6 +48,14 @@ const Title = styled.h2`
   font-size: 2.5rem;
   margin-bottom: 2rem;
   color: #333;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.75rem;
+  }
 `;
 
 const InfoItem = styled.div`
