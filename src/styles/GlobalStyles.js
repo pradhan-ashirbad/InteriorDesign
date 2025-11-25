@@ -7,14 +7,37 @@ const GlobalStyles = createGlobalStyle`
     box-sizing: border-box;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :root {
+    --color-primary: #C9A87C;
+    --color-primary-dark: #A68659;
+    --color-primary-light: #E5D4BC;
+    --color-secondary: #2C3E50;
+    --color-accent: #D4AF37;
+    --color-text: #2C2C2C;
+    --color-text-light: #6B6B6B;
+    --color-bg: #FFFFFF;
+    --color-bg-light: #F8F8F8;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+  }
+
   body {
-    font-family: 'Arial', sans-serif;
+    font-family: var(--font-body);
     line-height: 1.6;
-    color: #333;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     margin-bottom: 1rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-secondary);
   }
 
   p {

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { useIntersectionObserver } from '../../utils/useIntersectionObserver';
 import { galleryImages } from '../../utils/imageData';
+import Lightbox from '../Lightbox/Lightbox';
 
 const pulseAnimation = keyframes`
   0% { transform: scale(1); }
@@ -242,9 +243,24 @@ function Portfolio() {
     ? projects 
     : projects.filter(project => project.category === activeFilter);
 
-  const handleCardClick = (id) => {
-    setClickedCard(id);
-    setTimeout(() => setClickedCard(null), 400);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  const handleCardClick = (project, index) => {
+    setLightboxImage(project);
+    setLightboxIndex(index);
+  };
+
+  const handleNext = () => {
+    const nextIndex = (lightboxIndex + 1) % filteredProjects.length;
+    setLightboxIndex(nextIndex);
+    setLightboxImage(filteredProjects[nextIndex]);
+  };
+
+  const handlePrev = () => {
+    const prevIndex = (lightboxIndex - 1 + filteredProjects.length) % filteredProjects.length;
+    setLightboxIndex(prevIndex);
+    setLightboxImage(filteredProjects[prevIndex]);
   };
 
   const handleImageLoad = (id) => {
@@ -273,11 +289,8 @@ function Portfolio() {
           <ProjectCard 
             key={project.id}
             delay={index}
-            className={`
-              ${gridVisible ? 'visible' : ''}
-              ${clickedCard === project.id ? 'clicked' : ''}
-            `}
-            onClick={() => handleCardClick(project.id)}
+            className={gridVisible ? 'visible' : ''}
+            onClick={() => handleCardClick(project, index)}
           >
             <ProjectImage 
               src={project.image} 
@@ -292,6 +305,17 @@ function Portfolio() {
           </ProjectCard>
         ))}
       </ProjectsGrid>
+
+      {lightboxImage && (
+        <Lightbox
+          image={lightboxImage}
+          onClose={() => setLightboxImage(null)}
+          onNext={handleNext}
+          onPrev={handlePrev}
+          currentIndex={lightboxIndex}
+          totalImages={filteredProjects.length}
+        />
+      )}
     </PortfolioSection>
   );
 }

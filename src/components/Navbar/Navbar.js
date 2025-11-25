@@ -7,11 +7,13 @@ const Nav = styled.nav`
   top: 0;
   left: 0;
   right: 0;
-  background: ${props => props.scrolled ? 'white' : 'transparent'};
-  padding: 1rem 2rem;
+  background: ${props => props.scrolled ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.05)'};
+  backdrop-filter: ${props => props.scrolled ? 'blur(10px)' : 'blur(5px)'};
+  padding: 1.25rem 2rem;
   z-index: 1000;
-  transition: all 0.3s ease;
-  box-shadow: ${props => props.scrolled ? '0 2px 10px rgba(0,0,0,0.1)' : 'none'};
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: ${props => props.scrolled ? '0 4px 20px rgba(0,0,0,0.08)' : 'none'};
+  border-bottom: ${props => props.scrolled ? '1px solid rgba(201, 168, 124, 0.1)' : '1px solid rgba(255, 255, 255, 0.1)'};
 `;
 
 const NavContainer = styled.div`
@@ -23,11 +25,27 @@ const NavContainer = styled.div`
 `;
 
 const Logo = styled(Link)`
-  color: ${props => props.scrolled ? '#333' : '#fff'};
+  color: ${props => props.scrolled ? 'var(--color-secondary)' : '#fff'};
   text-decoration: none;
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: 1.75rem;
+  font-weight: 700;
   z-index: 1001;
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: '✦';
+    color: var(--color-primary);
+    font-size: 1.5rem;
+  }
+
+  &:hover {
+    color: var(--color-primary);
+  }
 `;
 
 const NavLinks = styled.div`
@@ -50,21 +68,27 @@ const NavLinks = styled.div`
 `;
 
 const NavLink = styled(Link)`
-  color: ${props => props.scrolled ? '#333' : '#fff'};
+  color: ${props => props.scrolled ? 'var(--color-text)' : '#fff'};
   text-decoration: none;
   font-weight: 500;
   position: relative;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
 
   &:after {
     content: '';
     position: absolute;
     left: 0;
-    bottom: -5px;
+    bottom: -8px;
     width: 0;
     height: 2px;
-    background: #4CAF50;
-    transition: width 0.3s ease;
+    background: var(--color-primary);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &:hover {
+    color: var(--color-primary);
   }
 
   &:hover:after,
@@ -72,9 +96,13 @@ const NavLink = styled(Link)`
     width: 100%;
   }
 
+  &.active {
+    color: var(--color-primary);
+  }
+
   @media (max-width: 768px) {
-    font-size: 1.2rem;
-    padding: 0.5rem 0;
+    font-size: 1.3rem;
+    padding: 0.75rem 0;
   }
 `;
 
@@ -151,7 +179,7 @@ function Navbar() {
       <Nav scrolled={scrolled}>
         <NavContainer>
           <Logo to="/" scrolled={scrolled}>
-            Interior Design Co.
+            ANUKRAFT
           </Logo>
           <Hamburger
             scrolled={scrolled}
