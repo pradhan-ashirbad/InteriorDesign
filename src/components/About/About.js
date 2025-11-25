@@ -23,7 +23,7 @@ const Header = styled.div`
   opacity: 0;
 
   &.visible {
-    animation: ${fadeIn} 0.6s var(--ease-out-soft) forwards;
+    animation: ${fadeIn} 0.6s ease-out forwards;
   }
 `;
 
@@ -31,6 +31,14 @@ const Title = styled.h2`
   font-size: 2.5rem;
   color: #333;
   margin-bottom: 1rem;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.75rem;
+  }
 `;
 
 const Subtitle = styled.p`
@@ -39,6 +47,14 @@ const Subtitle = styled.p`
   max-width: 600px;
   margin: 0 auto;
   line-height: 1.6;
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 0.95rem;
+  }
 `;
 
 const Grid = styled.div`
@@ -54,15 +70,16 @@ const Card = styled.div`
   padding: 2rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   opacity: 0;
-  transition: transform 0.3s var(--ease-out-soft);
+  transition: transform 0.3s ease-out;
 
   &.visible {
-    animation: ${fadeIn} 0.6s var(--ease-out-soft) forwards;
+    animation: ${fadeIn} 0.6s ease-out forwards;
     animation-delay: ${props => props.delay}s;
   }
 
   &:hover {
     transform: translateY(-10px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
   }
 `;
 

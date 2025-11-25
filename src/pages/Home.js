@@ -4,7 +4,8 @@ import About from '../components/About/About';
 import Services from '../components/Services/Services';
 import Portfolio from '../components/Portfolio/Portfolio';
 import Projects from '../components/Projects/Projects';
-import Testimonials from '../components/Testimonials/Testimonials';
+import TestimonialsCarousel from '../components/Testimonials/TestimonialsCarousel';
+import CTASection from '../components/CTA/CTASection';
 import Contact from '../components/Contact/Contact';
 
 function Home() {
@@ -15,7 +16,8 @@ function Home() {
       <Services />
       <Portfolio />
       <Projects />
-      <Testimonials />
+      <TestimonialsCarousel />
+      <CTASection />
       <Contact />
     </>
   );

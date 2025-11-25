@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { useIntersectionObserver } from '../../utils/useIntersectionObserver';
 import { galleryImages } from '../../utils/imageData';
+import Lightbox from '../Lightbox/Lightbox';
 
 const pulseAnimation = keyframes`
   0% { transform: scale(1); }
@@ -23,6 +24,14 @@ const PortfolioTitle = styled.h2`
   margin-bottom: 3rem;
   font-size: 2.5rem;
   color: #333;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.75rem;
+  }
 `;
 
 const FilterButtons = styled.div`
@@ -41,6 +50,7 @@ const FilterButton = styled.button`
   cursor: pointer;
   transition: all 0.3s ease;
   transform: scale(1);
+  position: relative;
 
   &::after {
     content: '';
@@ -50,12 +60,17 @@ const FilterButton = styled.button`
     width: 0;
     height: 2px;
     background: ${props => props.active ? 'white' : '#333'};
-    transition: all var(--animation-base) var(--ease-out-soft);
+    transition: all 0.3s ease;
     transform: translateX(-50%);
   }
 
   &:hover::after {
     width: 80%;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
   }
 
   &:active {
@@ -78,7 +93,7 @@ const ProjectCard = styled.div`
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   animation: fadeIn 0.6s ease forwards;
-  animation-delay: ${props => props.delay}s;
+  animation-delay: ${props => props.delay * 0.1}s;
   opacity: 0;
 
   @keyframes fadeIn {
@@ -101,7 +116,7 @@ const ProjectCard = styled.div`
   }
 
   &.clicked {
-    animation: ${pulseAnimation} 0.4s var(--ease-out-soft);
+    animation: ${pulseAnimation} 0.4s ease-out;
   }
 
   &:hover {
@@ -111,7 +126,7 @@ const ProjectCard = styled.div`
 
   &:active {
     transform: scale(0.98) translateY(-8px);
-    transition: transform var(--animation-quick) var(--ease-out-soft);
+    transition: transform 0.2s ease-out;
   }
 `;
 
@@ -153,17 +168,17 @@ const ProjectOverlay = styled.div`
   h3 {
     transform: translateY(-20px);
     opacity: 0;
-    transition: 
-      transform var(--animation-base) var(--ease-out-soft),
-      opacity var(--animation-base) var(--ease-out-smooth);
+    transition:
+      transform 0.3s ease-out,
+      opacity 0.3s ease-out;
   }
 
   p {
     transform: translateY(20px);
     opacity: 0;
-    transition: 
-      transform var(--animation-base) var(--ease-out-soft),
-      opacity var(--animation-base) var(--ease-out-smooth);
+    transition:
+      transform 0.3s ease-out,
+      opacity 0.3s ease-out;
     transition-delay: 0.1s;
   }
 
@@ -228,9 +243,24 @@ function Portfolio() {
     ? projects 
     : projects.filter(project => project.category === activeFilter);
 
-  const handleCardClick = (id) => {
-    setClickedCard(id);
-    setTimeout(() => setClickedCard(null), 400);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  const handleCardClick = (project, index) => {
+    setLightboxImage(project);
+    setLightboxIndex(index);
+  };
+
+  const handleNext = () => {
+    const nextIndex = (lightboxIndex + 1) % filteredProjects.length;
+    setLightboxIndex(nextIndex);
+    setLightboxImage(filteredProjects[nextIndex]);
+  };
+
+  const handlePrev = () => {
+    const prevIndex = (lightboxIndex - 1 + filteredProjects.length) % filteredProjects.length;
+    setLightboxIndex(prevIndex);
+    setLightboxImage(filteredProjects[prevIndex]);
   };
 
   const handleImageLoad = (id) => {
@@ -259,11 +289,8 @@ function Portfolio() {
           <ProjectCard 
             key={project.id}
             delay={index}
-            className={`
-              ${gridVisible ? 'visible' : ''}
-              ${clickedCard === project.id ? 'clicked' : ''}
-            `}
-            onClick={() => handleCardClick(project.id)}
+            className={gridVisible ? 'visible' : ''}
+            onClick={() => handleCardClick(project, index)}
           >
             <ProjectImage 
               src={project.image} 
@@ -278,6 +305,17 @@ function Portfolio() {
           </ProjectCard>
         ))}
       </ProjectsGrid>
+
+      {lightboxImage && (
+        <Lightbox
+          image={lightboxImage}
+          onClose={() => setLightboxImage(null)}
+          onNext={handleNext}
+          onPrev={handlePrev}
+          currentIndex={lightboxIndex}
+          totalImages={filteredProjects.length}
+        />
+      )}
     </PortfolioSection>
   );
 }

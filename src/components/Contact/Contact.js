@@ -19,8 +19,12 @@ const Container = styled.div`
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
 
-  @media (max-width: 768px) {
+  @media (max-width: 968px) {
     grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  @media (max-width: 768px) {
     gap: 2rem;
   }
 `;
@@ -28,14 +32,14 @@ const Container = styled.div`
 const ContactInfo = styled.div`
   opacity: 0;
   &.visible {
-    animation: ${fadeIn} 0.6s var(--ease-out-soft) forwards;
+    animation: ${fadeIn} 0.6s ease-out forwards;
   }
 `;
 
 const ContactForm = styled.form`
   opacity: 0;
   &.visible {
-    animation: ${fadeIn} 0.6s var(--ease-out-soft) forwards;
+    animation: ${fadeIn} 0.6s ease-out forwards;
     animation-delay: 0.2s;
   }
 `;
@@ -44,6 +48,14 @@ const Title = styled.h2`
   font-size: 2.5rem;
   margin-bottom: 2rem;
   color: #333;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.75rem;
+  }
 `;
 
 const InfoItem = styled.div`
@@ -105,23 +117,30 @@ const TextArea = styled.textarea`
 
 const SubmitButton = styled.button`
   padding: 1rem 2rem;
-  background: #4CAF50;
+  background: var(--color-primary);
   color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 1rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
 
-  &:hover {
-    background: #45a049;
+  &:hover:not(:disabled) {
+    background: var(--color-primary-dark);
     transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(201, 168, 124, 0.3);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   &::after {
@@ -137,7 +156,7 @@ const SubmitButton = styled.button`
     transition: width 0.6s, height 0.6s;
   }
 
-  &:active::after {
+  &:active:not(:disabled)::after {
     width: 200px;
     height: 200px;
   }
@@ -146,7 +165,34 @@ const SubmitButton = styled.button`
 const Label = styled.label`
   display: block;
   margin-bottom: 0.5rem;
-  color: #666;
+  color: var(--color-text-light);
+  font-weight: 500;
+  font-size: 0.95rem;
+`;
+
+const ErrorMessage = styled.span`
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  display: block;
+`;
+
+const SuccessMessage = styled.div`
+  background: #d4edda;
+  color: #155724;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #c3e6cb;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: '✓';
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
 `;
 
 function Contact() {
@@ -156,6 +202,10 @@ function Contact() {
     phone: '',
     message: ''
   });
+
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
 
   const [infoRef, isInfoVisible] = useIntersectionObserver({
     threshold: 0.2
@@ -173,10 +223,49 @@ function Contact() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = 'Name is required';
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = 'Email is invalid';
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Message is required';
+    } else if (formData.message.trim().length < 10) {
+      newErrors.message = 'Message must be at least 10 characters';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Add your form submission logic here
-    console.log('Form submitted:', formData);
+
+    if (!validateForm()) {
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // Simulate form submission
+    setTimeout(() => {
+      console.log('Form submitted:', formData);
+      setIsSubmitting(false);
+      setSubmitSuccess(true);
+      setFormData({ name: '', email: '', phone: '', message: '' });
+
+      setTimeout(() => {
+        setSubmitSuccess(false);
+      }, 5000);
+    }, 1500);
   };
 
   return (
@@ -214,34 +303,45 @@ function Contact() {
           </InfoItem>
         </ContactInfo>
 
-        <ContactForm 
-          ref={formRef} 
+        <ContactForm
+          ref={formRef}
           className={isFormVisible ? 'visible' : ''}
           onSubmit={handleSubmit}
         >
           <Title>Send us a Message</Title>
+
+          {submitSuccess && (
+            <SuccessMessage>
+              Thank you! Your message has been sent successfully. We'll get back to you soon.
+            </SuccessMessage>
+          )}
+
           <FormGroup>
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">Name *</Label>
             <Input
               type="text"
               id="name"
               name="name"
               value={formData.name}
               onChange={handleChange}
-              required
+              style={{ borderColor: errors.name ? '#e74c3c' : '' }}
             />
+            {errors.name && <ErrorMessage>{errors.name}</ErrorMessage>}
           </FormGroup>
+
           <FormGroup>
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">Email *</Label>
             <Input
               type="email"
               id="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
-              required
+              style={{ borderColor: errors.email ? '#e74c3c' : '' }}
             />
+            {errors.email && <ErrorMessage>{errors.email}</ErrorMessage>}
           </FormGroup>
+
           <FormGroup>
             <Label htmlFor="phone">Phone</Label>
             <Input
@@ -252,17 +352,22 @@ function Contact() {
               onChange={handleChange}
             />
           </FormGroup>
+
           <FormGroup>
-            <Label htmlFor="message">Message</Label>
+            <Label htmlFor="message">Message *</Label>
             <TextArea
               id="message"
               name="message"
               value={formData.message}
               onChange={handleChange}
-              required
+              style={{ borderColor: errors.message ? '#e74c3c' : '' }}
             />
+            {errors.message && <ErrorMessage>{errors.message}</ErrorMessage>}
           </FormGroup>
-          <SubmitButton type="submit">Send Message</SubmitButton>
+
+          <SubmitButton type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Sending...' : 'Send Message'}
+          </SubmitButton>
         </ContactForm>
       </Container>
     </ContactSection>
